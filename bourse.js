@@ -5,7 +5,7 @@ let scolarite=parseInt(document.getElementById("scolarite").value);if(scolarite=
 let sexe = document.getElementById("sexe").value;if(sexe==="F"){points+=1;}if(document.getElementById("handicap").checked){points+=2}if(document.getElementById("orphelin").checked){points+=2;}
 if(document.getElementById("scientifique").checked){points+=2;}
 let resultText ="";
-if(points>=7){resultText= "Félicitations !,vous avez droit à la bourse entière plus (trousseau: 35000 F)";}else if(points===6){resultText="Vous avez droit à une demi-bourse plus (trousseau: 35000 F)";}
-else {resultText="Désolé, vous n\'avez pas droit à la bourse. (trousseau: 35000 F obligatoire)";}
+if(points>=7){resultText= "Félicitations !,vous avez droit à la bourse entière plus (trousseau: 38000 F)";}else if(points===6){resultText="Vous avez droit à une demi-bourse plus (trousseau: 38000 F)";}
+else {resultText="Désolé, vous n\'avez pas droit à la bourse. (trousseau: 38000 F obligatoire)";}
 document.getElementById("result").textContent=resultText;document.getElementById("n").textContent="Vous avez "+points+"points";
 });
