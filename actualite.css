@@ -1,0 +1,21 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    max-width: 900px;
+    margin: 100px auto 40px;
+    padding: 20px;
+}
+
+#footer {
+    background-color: #222;
+    color: #eee;
+    text-align: center;
+    padding: 15px 10px;
+}
+
+#footer strong {
+    color: #ffa500;
+}
