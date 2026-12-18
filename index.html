@@ -1,70 +1,87 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-
-
-     <link rel="stylesheet" href="header.css">
-     <link rel="stylesheet" href="index.css">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AddyDev</title>
+    <meta name="description" content="Découvrez les universités, établissements et opportunités d'études supérieures au Mali.">
+    <meta name="theme-color" content="#0b4da2">
+    <title>EtudesMali | Trouvez votre avenir universitaire</title>
+    <link rel="stylesheet" href="header.css">
+    <link rel="stylesheet" href="index.css">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
-     <header>
+    <header>
         <div class="header-container">
-            <img src="logo.jpg" alt="logo" id="logo">
-            <nav>
-                <ul class="menu">
+            <a class="brand" href="index.html" aria-label="EtudesMali - Accueil">
+                <img src="logo.jpg" alt="" id="logo">
+                <span>Etudes<span>Mali</span></span>
+            </a>
+            <nav aria-label="Navigation principale">
+                <ul class="menu" id="main-menu">
                     <li id="close">&times;</li>
-                    <li><a href="index.html">Accueil</a></li>
+                    <li><a class="active" href="index.html" aria-current="page">Accueil</a></li>
                     <li><a href="universite.html">Universités</a></li>
                     <li><a href="actualite.html">Actualités</a></li>
-                    <li><a href="bourse.html">Verifi-bourse</a></li>
-                    <li><a href="a_propos.html">à propos</a></li>
-
+                    <li><a href="bourse.html">Vérif-bourse</a></li>
+                    <li><a href="a_propos.html">À propos</a></li>
                 </ul>
-                <div class="hamburger" id="hamburger">&#9776</div>
+                <button class="hamburger" id="hamburger" type="button" aria-expanded="false" aria-controls="main-menu" aria-label="Ouvrir le menu">
+                    <span></span><span></span><span></span>
+                </button>
             </nav>
-
         </div>
-    </header><br>
+    </header>
     <main>
-        
-            <h2>Bienvenue sur EtudesMali</h2>
-            <p class="p">Explorez ici le monde de l'enseignement supérieur malien</p>
-        
-        <section class="slider">
-            <img src="ISA.jpg" alt="f" class="slide active">
-            <img src="logo.jpg" alt="d" class="slide">
-            <img src="FST.jpg" alt="z" class="slide">
+        <section class="hero">
+            <div class="hero-content">
+                <span class="eyebrow">Votre parcours commence ici</span>
+                <h1>Construisez votre avenir avec les meilleures informations.</h1>
+                <p>Explorez les universités, les filières, les conditions d’admission et les opportunités d’études au Mali.</p>
+                <div class="hero-actions">
+                    <a class="button button-primary" href="universite.html">Explorer les universités <span aria-hidden="true">→</span></a>
+                    <a class="button button-secondary" href="bourse.html">Vérifier une bourse</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <img src="FST.jpg" alt="Campus universitaire au Mali" class="hero-image">
+                <div class="hero-stat">
+                    <strong>Étudier</strong>
+                    <span>avec les bonnes informations</span>
+                </div>
+            </div>
         </section>
-        <section class="intro">
-            Ce site est votre source fiable pour découvrir les universités publiques et privées du Mali, leurs
-            Filières, conditions d'admission, débouchés et actualités. Que vous soyez futur étudiant, étudiant, parent, conseiller ou chercheur d'opportunités, notre plateforme
-            Vous aide à faire les bons choix pour un avenir académique éclairé.
+        <section class="features" aria-labelledby="features-title">
+            <div class="section-heading">
+                <span>Tout pour avancer</span>
+                <h2 id="features-title">Une boussole pour vos études</h2>
+            </div>
+            <div class="feature-grid">
+                <a class="feature-card" href="universite.html">
+                    <span class="feature-icon" aria-hidden="true">01</span>
+                    <h3>Universités</h3>
+                    <p>Découvrez les établissements publics, privés et leurs composantes.</p>
+                    <span class="card-link">Découvrir <b aria-hidden="true">→</b></span>
+                </a>
+                <a class="feature-card" href="actualite.html">
+                    <span class="feature-icon" aria-hidden="true">02</span>
+                    <h3>Actualités</h3>
+                    <p>Suivez les annonces, les dates importantes et les nouvelles opportunités.</p>
+                    <span class="card-link">Voir les actualités <b aria-hidden="true">→</b></span>
+                </a>
+                <a class="feature-card" href="bourse.html">
+                    <span class="feature-icon" aria-hidden="true">03</span>
+                    <h3>Vérif-bourse</h3>
+                    <p>Retrouvez rapidement les informations utiles sur les bourses disponibles.</p>
+                    <span class="card-link">Vérifier <b aria-hidden="true">→</b></span>
+                </a>
+            </div>
         </section>
-           
-
     </main>
-
-     <script src="header.js"></script>
-
-     <script>
-        let slides=document.querySelectorAll(".slide");
-        let index=0;
-
-        function nextSlide(){
-            slides.forEach(slide=>slide.classList.remove("active"));
-            index=(index+1)%slides.length;
-            slides[index].classList.add("active");
-        }setInterval(nextSlide,3000);
-     </script>
-      <footer id="footer">
-        <p>
-            &copy; 2026 EtudesMali-Développé par <strong>Faniamé Sissoko alias Addy</strong><br><small><a href="mailto:sissokofaniame50@gmail.com">sissokofaniame50@gmail.com</a></small>
-        </p>
-
+    <footer id="footer">
+        <p>&copy; 2026 <strong>EtudesMali</strong> — Développé par Faniamé Sissoko</p>
+        <a href="mailto:sissokofaniame50@gmail.com">Nous contacter</a>
     </footer>
+    <script src="header.js"></script>
 </body>
 </html>
