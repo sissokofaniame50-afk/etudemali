@@ -29,11 +29,13 @@
     </header>
 
     <main class="container">
-        <input type="text" id="searchInput" placeholder="&#128269; Rechercher une université ou une fac...">
+        <label class="sr-only" for="searchInput">Rechercher une université, un institut ou une faculté</label>
+        <input type="search" id="searchInput" placeholder="Rechercher une université, un institut ou une faculté..." autocomplete="off">
         <h2>Les Universités du Mali</h2>
         <p>Le Mali dispose d'un réseau d'établissements d'enseignement supérieur comprenant des universités publiques et privées.</p>
         <h4>A savoir sur les universités publiques au Mali</h4>
         <p>Ces universités sont financées par l'Etat et réparties dans différentes régions</p>
+        <p id="searchStatus" role="status" aria-live="polite" hidden></p>
         <section class="universite">
             <h3>Université des sciences, des techniques et des technologies de Bamako (USTTB)</h3>
             <p> Créée en 2011, l'USTTB est un Etablissement Public à caractère Scientifique, Techniques et Culturel (EPSTC). Elle est issue de la restructuration de 
@@ -120,14 +122,27 @@
     <script src="header.js"></script>
     <script>
         const searchInput=document.getElementById("searchInput");
-        searchInput.addEventListener("keyup",function(){
-            const filter=searchInput.value.toLowerCase();
-            const sections=document.querySelectorAll(".universite");
+        const searchStatus=document.getElementById("searchStatus");
+        const sections=document.querySelectorAll(".universite");
+        const normalize=value=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("fr");
 
+        searchInput.addEventListener("input",function(){
+            const filter=normalize(searchInput.value.trim());
+            const terms=filter.split(/\s+/).filter(Boolean);
+            let visibleCount=0;
             sections.forEach(section =>{
-                const text=section.textContent.toLowerCase();
-                section.style.display=text.includes(filter) ? "":"none";
+                const text=normalize(section.textContent);
+                const matches=terms.every(term=>text.includes(term));
+                section.hidden=!matches;
+                if(matches) visibleCount++;
             });
+
+            searchStatus.hidden=!filter || visibleCount>0;
+            searchStatus.textContent=filter
+                ? (visibleCount
+                    ? `${visibleCount} établissement${visibleCount>1?"s":""} trouvé${visibleCount>1?"s":""}.`
+                    : `Aucun établissement ne correspond à « ${searchInput.value.trim()} ».`)
+                : "";
         });
     </script>
     <footer id="footer">
